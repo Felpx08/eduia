@@ -1,0 +1,40 @@
+/* style.css */
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.subject-card {
+  transition: all 0.3s ease;
+}
+
+.subject-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+}
+
+.chat-bubble-user {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+  padding: 1.25rem;
+  border-radius: 1.5rem;
+  border-top-right-radius: 0;
+  max-width: 80%;
+}
+
+.chat-bubble-bot {
+  background-color: #f3f4f6;
+  padding: 1.25rem;
+  border-radius: 1.5rem;
+  border-top-left-radius: 0;
+  max-width: 80%;
+}
+
+/* Scrollbar personalizado */
+#chat-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+#chat-container::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 20px;
+}

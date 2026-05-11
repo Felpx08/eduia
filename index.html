@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduIA - Sua Tutora Inteligente</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="flex h-screen">
+
+  <!-- Sidebar -->
+  <div class="w-72 bg-white border-r border-gray-200 flex flex-col">
+    <div class="p-6 border-b">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl flex items-center justify-center text-white text-2xl font-bold">
+          E
+        </div>
+        <div>
+          <h1 class="text-2xl font-bold text-gray-800">EduIA</h1>
+          <p class="text-xs text-gray-500 -mt-1">Sua tutora inteligente</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-4">
+      <div class="text-xs font-semibold text-gray-500 px-4 mb-2">MATÉRIAS</div>
+      
+      <div onclick="selectSubject(0)" class="subject-card bg-blue-50 border border-blue-200 rounded-2xl p-4 mb-3 cursor-pointer">
+        <div class="flex items-center gap-3">
+          <i class="fa-solid fa-square-root-variable text-3xl text-blue-600"></i>
+          <div>
+            <h3 class="font-semibold text-gray-800">Matemática</h3>
+            <p class="text-sm text-gray-500">Álgebra, Geometria, Cálculo...</p>
+          </div>
+        </div>
+      </div>
+
+      <div onclick="selectSubject(1)" class="subject-card bg-purple-50 border border-purple-200 rounded-2xl p-4 cursor-pointer">
+        <div class="flex items-center gap-3">
+          <i class="fa-solid fa-book text-3xl text-purple-600"></i>
+          <div>
+            <h3 class="font-semibold text-gray-800">Português</h3>
+            <p class="text-sm text-gray-500">Gramática, Redação, Interpretação...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-auto p-4 border-t">
+      <div class="bg-gray-100 rounded-2xl p-4 text-sm">
+        <p class="font-medium text-gray-700 mb-2">Exemplos rápidos:</p>
+        <div class="space-y-2 text-xs">
+          <button onclick="useExample(this)" class="w-full text-left bg-white hover:bg-gray-50 px-3 py-2 rounded-xl transition">Explicar equação do 2º grau</button>
+          <button onclick="useExample(this)" class="w-full text-left bg-white hover:bg-gray-50 px-3 py-2 rounded-xl transition">Corrigir minha redação</button>
+          <button onclick="useExample(this)" class="w-full text-left bg-white hover:bg-gray-50 px-3 py-2 rounded-xl transition">Exercícios de interpretação</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Chat -->
+  <div class="flex-1 flex flex-col">
+    <div class="bg-white border-b px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div id="current-subject-icon" class="w-9 h-9 bg-blue-600 text-white rounded-2xl flex items-center justify-center">
+          <i class="fa-solid fa-square-root-variable"></i>
+        </div>
+        <div>
+          <h2 id="current-subject" class="font-semibold text-xl text-gray-800">Matemática</h2>
+          <p class="text-sm text-emerald-600 flex items-center gap-1">
+            <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
+            Online agora
+          </p>
+        </div>
+      </div>
+
+      <button onclick="newChat()" class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-2xl transition">
+        <i class="fa-solid fa-plus"></i>
+        Novo Chat
+      </button>
+    </div>
+
+    <!-- Chat Messages -->
+    <div id="chat-container" class="flex-1 overflow-y-auto p-6 space-y-6 bg-[url('https://www.transparenttextures.com/patterns/subtle-white-feathers.png')]">
+      <div class="max-w-2xl mx-auto text-center py-12">
+        <div class="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-blue-500 to-purple-500 text-white text-5xl rounded-3xl mb-6 shadow-lg">
+          👩‍🏫
+        </div>
+        <h2 class="text-3xl font-bold text-gray-800 mb-2">Olá! Sou a EduIA</h2>
+        <p class="text-gray-600 max-w-md mx-auto">
+          Estou aqui para te ajudar em Matemática e Português. <br>
+          Manda sua dúvida que eu te explico passo a passo!
+        </p>
+      </div>
+    </div>
+
+    <!-- Input -->
+    <div class="p-6 bg-white border-t">
+      <div class="max-w-3xl mx-auto">
+        <div class="relative">
+          <textarea id="message-input" rows="1"
+            class="w-full resize-y min-h-[52px] max-h-52 bg-gray-100 rounded-3xl px-6 py-4 pr-20 focus:outline-none focus:bg-white border border-transparent focus:border-blue-300 transition"
+            placeholder="Digite sua dúvida ou cole o exercício aqui..."></textarea>
+          
+          <button onclick="sendMessage()"
+            class="absolute right-3 bottom-3 bg-blue-600 hover:bg-blue-700 text-white w-10 h-10 rounded-2xl flex items-center justify-center transition">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+        <p class="text-center text-xs text-gray-400 mt-3">
+          EduIA pode cometer erros. Sempre verifique as respostas importantes.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
